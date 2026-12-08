@@ -1,8 +1,6 @@
-export const instant = false;
-
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { Suspense, useEffect, useState, useRef } from "react";
 import { useParams } from "next/navigation";
 import { QRCodeSVG } from "qrcode.react";
 
@@ -19,7 +17,7 @@ interface Stats {
   byCity: Record<string, number>;
 }
 
-export default function AlbumPage() {
+function AlbumContent() {
   const params = useParams();
   const albumId = params.id as string;
 
@@ -35,7 +33,7 @@ export default function AlbumPage() {
 
   const shareUrl =
     typeof window !== "undefined"
-      ? `\( {window.location.origin}/a/ \){albumId}`
+      ? `${window.location.origin}/a/${albumId}`
       : "";
 
   const fetchAlbum = async () => {
@@ -289,5 +287,13 @@ export default function AlbumPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function AlbumPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">加载中...</div>}>
+      <AlbumContent />
+    </Suspense>
   );
 }

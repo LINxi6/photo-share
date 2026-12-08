@@ -1,13 +1,11 @@
-export const instant = false;
-
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 
-export default function ManagePage() {
+function ManageContent() {
   const params = useParams();
   const router = useRouter();
   const albumId = params.id as string;
@@ -108,5 +106,13 @@ export default function ManagePage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function ManagePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">加载中...</div>}>
+      <ManageContent />
+    </Suspense>
   );
 }
